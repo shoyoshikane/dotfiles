@@ -21,6 +21,7 @@
     };
     shellAliases = {
       awsp = "set-aws-profile";
+      gbclean = "git branch --merged | sed -E '/^[*+]/d; s/^  //; /^(main|master|develop)$/d' | while IFS= read -r branch; do git branch -d -- \"$branch\"; done";
       ll = "eza -la --git";
       tree = "eza --tree";
     };
