@@ -21,7 +21,6 @@
     };
     shellAliases = {
       awsp = "set-aws-profile";
-      gbclean = "git branch --merged | sed -E '/^[*+]/d; s/^  //; /^(main|master|develop)$/d' | while IFS= read -r branch; do git branch -d -- \"$branch\"; done";
       ll = "eza -la --git";
       tree = "eza --tree";
     };
@@ -39,7 +38,7 @@
       setopt HIST_REDUCE_BLANKS
       eval "$(mise activate zsh)"
       fpath=("$HOME/.config/zsh/rc/functions/aws" "$HOME/.config/zsh/rc/functions/ghq" $fpath)
-      autoload -Uz set-aws-profile ghq-fzf-cd
+      autoload -Uz set-aws-profile ghq-fzf-cd ghq-clean
       source "$HOME/.config/zsh/rc/bindkey.zsh"
     '';
   };

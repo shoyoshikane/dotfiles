@@ -1,0 +1,32 @@
+#!/usr/bin/env zsh
+
+setopt localoptions pipefail
+
+local repos repo branches branch
+local result=0
+repos=$(command ghq list -p) || return 1
+
+for repo in "${(@f)repos}"; do
+  [[ -n "$repo" ]] || continue
+  printf '\n%s\n' "$repo"
+
+  if ! command git -C "$repo" worktree prune; then
+    result=1
+    continue
+  fi
+
+  if ! branches=$(
+    command git -C "$repo" branch --no-color --merged |
+      sed -E '/^[*+]/d; s/^  //; /^(main|master|develop)$/d'
+  ); then
+    result=1
+    continue
+  fi
+
+  for branch in "${(@f)branches}"; do
+    [[ -n "$branch" ]] || continue
+    command git -C "$repo" branch -d -- "$branch" || result=1
+  done
+done
+
+return "$result"
