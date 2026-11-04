@@ -27,7 +27,10 @@
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = false;
-    extensions = [ pkgs.gh-stack ];
+    extensions = [
+      pkgs.gh-stack
+      pkgs.gh-actions-lock
+    ];
   };
 
   programs.delta = {
