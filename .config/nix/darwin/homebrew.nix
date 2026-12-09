@@ -18,6 +18,7 @@
 
     casks = [
       "aws-vpn-client"
+      "chatgpt"
       "claude"
       "docker-desktop"
       "font-hackgen-nerd"
